@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us | Zeenat-e-Libaas</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .about {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      font-size: 16px;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .about h2 {
+      color: #ba4a7f;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      margin-bottom: 15px;
+    }
+
+    .review-section {
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 30px;
+      background-color: #fffdfc;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      border-radius: 20px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      color: #8c0032;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #8c0032;
+      outline: none;
+    }
+
+    .rating-stars {
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    .rating-stars .star {
+      font-size: 30px;
+      color: #ccc;
+      cursor: pointer;
+    }
+
+    .rating-stars .star.selected,
+    .rating-stars .star:hover,
+    .rating-stars .star:hover ~ .star {
+      color: #ffb400;
+    }
+
+    .submit-btn {
+      display: block;
+      width: 100%;
+      background-color: #8c0032;
+      color: white;
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: #b10041;
+    }
+
+    .review-list {
+      margin-top: 30px;
+    }
+
+    .review-item {
+      border: 1px solid #eee;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      background: #fff8fb;
+      position: relative;
+    }
+
+    .review-item button {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ff5c5c;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .review-item button:hover {
+      background: #e40000;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="assets/logo.png.jpeg" alt="Zeenat-e-Libaas Logo" class="brand-logo" />
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="order.html">Order</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html" class="active">About</a>
+      <a href="stitching.html">Stitching</a>
+    </nav>
+  </header>
+
+  <section class="about">
+    <h2>About <strong>Zeenat-e-Libaas</strong></h2>
+    <p>
+      <strong>Zeenat-e-Libaas</strong> is a premium <strong>traditional Pakistani women's clothing brand</strong> committed to <strong>elegance</strong>, <strong>culture</strong>, and <strong>quality</strong>. Our mission is to provide <strong>graceful</strong> and <strong>timeless outfits</strong> that reflect our <strong>rich heritage</strong> and cater to the <strong>modern woman's</strong> refined taste.
+    </p>
+    <p>
+      From <strong>luxurious bridal wear</strong> to <strong>festive Eid collections</strong> and <strong>everyday casuals</strong>, every piece is crafted with thoughtful attention to <strong>fabric</strong>, <strong>color</strong>, and <strong>design</strong>. Our expert team ensures each outfit is stitched with <strong>love</strong>, <strong>care</strong>, and <strong>precision</strong>.
+    </p>
+    <p>
+      We believe in offering more than just fashion — we deliver an <strong>experience of royalty</strong>, <strong>confidence</strong>, and <strong>tradition</strong>. At <strong>Zeenat-e-Libaas</strong>, <strong>quality</strong> is never compromised — because <strong>you deserve nothing but the best</strong>.
+    </p>
+  </section>
+
+  <section class="review-section">
+    <h2 class="section-title">Share Your Experience</h2>
+
+    <form id="reviewForm">
+      <div class="form-group">
+        <input type="text" id="reviewerName" name="name" placeholder="Your Name" required />
+      </div>
+
+      <div class="form-group">
+        <textarea id="reviewText" name="review" placeholder="Write your review here..." required></textarea>
+      </div>
+
+      <div class="rating-stars">
+        <span class="star" data-value="1">&#9733;</span>
+        <span class="star" data-value="2">&#9733;</span>
+        <span class="star" data-value="3">&#9733;</span>
+        <span class="star" data-value="4">&#9733;</span>
+        <span class="star" data-value="5">&#9733;</span>
+      </div>
+      <input type="hidden" id="ratingValue" name="rating" />
+
+      <button type="submit" class="submit-btn">Submit Review</button>
+    </form>
+
+    <div id="reviewList" class="review-list"></div>
+  </section>
+
+  <footer>
+    &copy; 2025 Zeenat-e-Libaas | All Rights Reserved.
+  </footer>
+
+  <script>
+    const stars = document.querySelectorAll(".star");
+    const ratingInput = document.getElementById("ratingValue");
+
+    stars.forEach(star => {
+      star.addEventListener("click", () => {
+        const rating = star.getAttribute("data-value");
+        ratingInput.value = rating;
+        stars.forEach(s => s.classList.remove("selected"));
+        for (let i = 0; i < rating; i++) {
+          stars[i].classList.add("selected");
+        }
+      });
+    });
+
+    const form = document.getElementById("reviewForm");
+    const reviewList = document.getElementById("reviewList");
+    let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+
+    function renderReviews() {
+      reviewList.innerHTML = "";
+      reviews.forEach((review, index) => {
+        const reviewItem = document.createElement("div");
+        reviewItem.classList.add("review-item");
+        reviewItem.innerHTML = `
+          <strong>${review.name}</strong> 
+          <span style="color: gold;">${"★".repeat(review.rating)}</span>
+          <p>${review.text}</p>
+        `;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "Remove";
+        removeBtn.addEventListener("click", () => {
+          const password = prompt("Enter admin password to delete:");
+          if (password === "ahmii.00") {
+            reviews.splice(index, 1);
+            localStorage.setItem("reviews", JSON.stringify(reviews));
+            renderReviews();
+          } else {
+            alert("Incorrect password.");
+          }
+        });
+
+        reviewItem.appendChild(removeBtn);
+        reviewList.appendChild(reviewItem);
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("reviewerName").value;
+      const text = document.getElementById("reviewText").value;
+      const rating = ratingInput.value || 5;
+
+      const newReview = { name, text, rating };
+      reviews.push(newReview);
+      localStorage.setItem("reviews", JSON.stringify(reviews));
+      renderReviews();
+      form.reset();
+      stars.forEach(s => s.classList.remove("selected"));
+    });
+
+    // Load existing reviews on page load
+    renderReviews();
+  </script>
+</body>
+</html>

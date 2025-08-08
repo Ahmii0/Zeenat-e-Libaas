@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zeenat-e-Libaas | Order</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffe6f0, #e0f7fa);
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 10px;
+     background: linear-gradient(to right, #ffe6f0, #e0f7fa);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #d63384;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #0077b6;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background-color: #c0e7e5;
+      color: #ba4a7f;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .offer-banner {
+      background-color: #ffd1dc;
+      text-align: center;
+      padding: 10px;
+      font-size: 16px;
+      color: #d63384;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #c63f85;
+      margin-bottom: 20px;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      width: 180px;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      padding: 10px;
+      background: #f9f9f9;
+      text-align: center;
+    }
+
+    .cart-item img {
+      width: 100%;
+      border-radius: 10px;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .btn-group {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 25px;
+      margin: 5px;
+      border: none;
+      border-radius: 25px;
+      background: #ff79ae;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #e45b94;
+    }
+
+    .note {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 10px;
+      color: gray;
+    }
+
+    #thankYouMsg {
+      text-align: center;
+      font-size: 18px;
+      color: green;
+      display: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Zeenat-e-Libaas</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="order.html" class="active">Order</a>
+      <a href="about.html">About</a>
+      <a href="stitching.html">Stitching</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="offer-banner">
+    🎉 30% OFF on All Brands – Limited Time Offer!
+  </div>
+
+  <div class="container">
+    <h2>Your Selected Products</h2>
+    <div id="cartItems" class="cart-items"></div>
+
+    <form id="orderForm">
+      <div class="form-group">
+        <label for="custName">Name</label>
+        <input type="text" id="custName" required />
+      </div>
+      <div class="form-group">
+        <label for="custPhone">Phone</label>
+        <input type="tel" id="custPhone" required />
+      </div>
+      <div class="form-group">
+        <label for="custCity">City</label>
+        <input type="text" id="custCity" required />
+      </div>
+      <div class="form-group">
+        <label for="custPostal">Postal Code</label>
+        <input type="text" id="custPostal" required />
+      </div>
+      <div class="form-group">
+        <label for="custAddress">Full Address</label>
+        <textarea id="custAddress" rows="4" required></textarea>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit">Order on WhatsApp</button>
+        <button type="button" onclick="cancelOrder()">Cancel Order</button>
+      </div>
+    </form>
+
+    <div id="thankYouMsg">✅ Thank you for your order! We will contact you shortly.</div>
+
+    <p class="note">Note: Your order will be sent via WhatsApp. We'll contact you for confirmation.</p>
+  </div>
+
+  <script>
+    const cartItemsContainer = document.getElementById("cartItems");
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function displayCartItems() {
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = "<p>No products in cart.</p>";
+        return;
+      }
+
+      cartItemsContainer.innerHTML = "";
+      cart.forEach(item => {
+        const div = document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}" />
+          <h4>${item.name}</h4>
+          <p>Price: Rs ${item.price}</p>
+        `;
+        cartItemsContainer.appendChild(div);
+      });
+    }
+
+    displayCartItems();
+
+    function cancelOrder() {
+      localStorage.removeItem("cart");
+      location.reload();
+    }
+
+    const postalToCity = {
+      "54000": "Lahore",
+      "75500": "Karachi",
+      "44000": "Islamabad",
+      "25000": "Peshawar",
+      "46000": "Rawalpindi"
+    };
+
+    document.getElementById("custPostal").addEventListener("input", function () {
+      const code = this.value.trim();
+      const city = postalToCity[code];
+      if (city) {
+        document.getElementById("custCity").value = city;
+      }
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("custName").value;
+      const phone = document.getElementById("custPhone").value;
+      const postal = document.getElementById("custPostal").value;
+      const city = document.getElementById("custCity").value || "Not provided";
+      const address = document.getElementById("custAddress").value;
+
+      let message = `*New Order Received*\n\n`;
+      message += `👤 Name: ${name}\n📞 Phone: ${phone}\n🏙️ City: ${city}\n📮 Postal Code: ${postal}\n🏠 Address: ${address}\n\n🛍️ Products:\n`;
+
+      cart.forEach((item, i) => {
+        message += `${i + 1}. ${item.name} - Rs ${item.price}\n`;
+      });
+
+      const encodedMessage = encodeURIComponent(message);
+      const adminPhone = "923001234567";
+      const customerPhone = phone.replace(/\D/g, '').startsWith("92") ? phone : "92" + phone.slice(-10);
+
+      // Send to Admin
+      window.open(`https://wa.me/${adminPhone}?text=${encodedMessage}`, "_blank");
+
+      // Send confirmation to Customer
+      setTimeout(() => {
+        const confirmText = `Dear ${name}, your order has been received and will be confirmed shortly. 💖\n\nThank you for choosing *Zeenat-e-Libaas*!`;
+        window.open(`https://wa.me/${customerPhone}?text=${encodeURIComponent(confirmText)}`, "_blank");
+      }, 2000);
+
+      // Show Thank You message
+      document.getElementById("thankYouMsg").style.display = "block";
+
+      // Clear cart
+      localStorage.removeItem("cart");
+    });
+  </script>
+
+</body>
+</html>

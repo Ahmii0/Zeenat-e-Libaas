@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stitching Services | Zeenat-e-Libaas</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fffdfc;
+      position: relative;
+    }
+
+    header {
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      text-align: center;
+      padding: 20px 0;
+      position: relative;
+    }
+
+    .brand-name {
+      font-size: 32px;
+      font-weight: bold;
+      color: #8B0000;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      margin: 0 12px;
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover, nav a.active {
+      border-bottom: 2px solid #8B0000;
+    }
+
+    .announcement {
+      background-color: #ffefc0;
+      color: #333;
+      text-align: center;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .offer-left, .offer-right {
+      position: absolute;
+      top: 15px;
+      background-color: #ffcad4;
+      padding: 12px 18px;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: bold;
+      animation: pop 2s infinite;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      z-index: 999;
+    }
+
+    .offer-left {
+      left: 15px;
+    }
+
+    .offer-right {
+      right: 15px;
+    }
+
+    @keyframes pop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .stitching-content {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .stitching-content h2 {
+      color: #8B0000;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .stitching-content p {
+      font-size: 18px;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .price-tag {
+      background-color: #ffe5ec;
+      border: 1px solid #ffb6c1;
+      padding: 10px;
+      font-size: 18px;
+      display: inline-block;
+      margin: 20px 0;
+      border-radius: 8px;
+      color: #8B0000;
+    }
+
+    .whatsapp-btn {
+      background-color: #25D366;
+      color: white;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+    }
+
+    .caption {
+      margin-top: 30px;
+      font-size: 16px;
+      color: #444;
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #8B0000;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Offer banners -->
+  <div class="offer-left">🎁 30% OFF</div>
+  <div class="offer-right">🧵 Buy Dress & Get Stitching Discount!</div>
+
+  <!-- Header with center logo and nav -->
+  <header>
+    <div class="brand-name">Zeenat-e-Libaas</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="order.html">Order</a>
+      <a href="about.html">About</a>
+      <a href="stitching.html" class="active">Stitching</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Announcement -->
+  <div class="announcement">
+    🎉 First Ever Online Store Offering Stitching Services for Women at Affordable Prices! Experienced Female Tailors at Your Service! 💃
+  </div>
+
+  <!-- Stitching Content -->
+  <section class="stitching-content">
+    <h2>Custom Stitching Services</h2>
+    <p>At Zeenat-e-Libaas, we proudly offer professional and affordable stitching services. Our skilled women tailors create beautiful, elegant dresses tailored to your exact size and style preferences. Perfect fitting. Elegant results.</p>
+
+    <p class="price-tag">💸 Minimum stitching cost: Rs. 1900</p>
+
+    <p><strong>Note:</strong> Stitching charges are separate. If you want stitching service after selecting your dress, please contact us on WhatsApp with your order details.</p>
+
+    <a class="whatsapp-btn" href="https://wa.me/+923288104184?text=Hello!%20I%20am%20interested%20in%20stitching%20services%20from%20Zeenat-e-Libaas." target="_blank">
+      📲 Message on WhatsApp
+    </a>
+
+    <p class="caption">Your dream outfit, stitched with love, just a message away ❤️</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Zeenat-e-Libaas | All Rights Reserved.
+  </footer>
+
+</body>
+</html>

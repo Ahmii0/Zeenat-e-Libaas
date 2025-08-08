@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zeenat-e-Libaas | Shop</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffe6f0, #e0f7fa);
+    }
+
+    header {
+      text-align: center;
+      padding: 10px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #d63384;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #0077b6;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background-color: #c0e7e5;
+      color: #ba4a7f;
+    }
+
+    .offer-banner {
+      background-color: #ffd1dc;
+      text-align: center;
+      padding: 10px;
+      font-size: 16px;
+      color: #d63384;
+    }
+
+    .brand-filter {
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    .brand-filter button {
+      margin: 5px;
+      padding: 8px 16px;
+      background-color: #fff0f5;
+      border: 2px solid #d63384;
+      border-radius: 8px;
+      color: #d63384;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .brand-filter button:hover {
+      background-color: #d63384;
+      color: white;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+
+    .products {
+      flex: 3;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product-card h3 {
+      margin: 10px 0 5px;
+    }
+
+    .product-card .price {
+      color: #d63384;
+      font-weight: bold;
+    }
+
+    .product-card .original-price {
+      text-decoration: line-through;
+      color: gray;
+      margin-right: 5px;
+      font-size: 14px;
+    }
+
+    .offer-badge {
+      background-color: #d63384;
+      color: white;
+      padding: 2px 6px;
+      font-size: 12px;
+      border-radius: 4px;
+      margin-left: 5px;
+    }
+
+    .cart {
+      flex: 1;
+      margin-left: 20px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-height: 600px;
+      overflow-y: auto;
+      min-width: 250px;
+    }
+
+    .cart h2 {
+      text-align: center;
+      margin-top: 0;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .cart-total {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .proceed-btn {
+      background: #00b4d8;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    .popup-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .popup {
+      background: white;
+      width: 90%;
+      max-width: 400px;
+      max-height: 90%;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .popup img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .popup .close-popup {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+      color: #888;
+    }
+
+    .popup .price {
+      margin-top: 10px;
+    }
+
+    .popup .quantity-selector {
+      margin: 15px 0;
+    }
+
+    .popup .popup-btn {
+      background: #d63384;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #f1f1f1;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 1024px) {
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .cart {
+        margin-left: 0;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Zeenat-e-Libaas</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html" class="active">Shop</a>
+    <a href="order.html">Order</a>
+    <a href="about.html">About</a>
+    <a href="stitching.html">Stitching</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="offer-banner">
+  🎉 30% OFF on All Brands – Limited Time Offer!
+</div>
+
+<div class="brand-filter" id="brand-filter"></div>
+
+<div class="container">
+  <div class="products" id="product-list"></div>
+  <div class="cart">
+    <h2>🛒 My Cart</h2>
+    <div id="cart-items"></div>
+    <div class="cart-total">Total: Rs <span id="cart-total">0</span></div>
+    <button class="proceed-btn" onclick="proceedToOrder()">Proceed to Order</button>
+  </div>
+</div>
+
+<div class="popup-overlay" id="popupOverlay" onclick="closePopup(event)">
+  <div class="popup" id="popupContent">
+    <span class="close-popup" onclick="closePopup(event)">×</span>
+    <img id="popupImage" src="" alt="">
+    <h3 id="popupName"></h3>
+    <p id="popupDetail"></p>
+    <p class="price">
+      <span class="original-price" id="popupOriginal"></span>
+      <span class="price" id="popupDiscount"></span>
+      <span class="offer-badge">30% OFF</span>
+    </p>
+    <div class="quantity-selector">
+      Quantity: <input type="number" id="popupQuantity" value="1" min="1" style="width: 60px; padding: 5px;" />
+    </div>
+    <button class="popup-btn" onclick="addToCartFromPopup()">Add to Cart</button>
+  </div>
+</div>
+
+<footer>&copy; 2025 Zeenat-e-Libaas</footer>
+
+<script>
+  const products = [
+    { id: 1, name: "Saya Blue Kurti", price: 2500, image: "assets/saya1.jpg.jpeg", detail: "Elegant blue lawn with embroidered neckline", brand: "Saya" },
+    { id: 2, name: "Bin Saeed Floral", price: 3100, image: "assets/bin2.jpg.jpeg", detail: "Floral print with chiffon dupatta", brand: "Bin Saeed" },
+    { id: 3, name: "Bin Saeed Floral", price: 3100, image: "assets/bin3.png", detail: "Floral print with chiffon dupatta", brand: "Bin Saeed" },
+    { id: 4, name: "Bin Saeed Floral", price: 3100, image: "assets/bin1.jpg.jpeg", detail: "Floral print with chiffon dupatta", brand: "Bin Saeed" },
+    { id: 5, name: "Crimson Red Suit", price: 4000, image: "assets/crim1.jpg.jpeg", detail: "Luxury crimson red unstitched suit", brand: "Crimson" },
+    { id: 6, name: "Siyah Embroidered", price: 3700, image: "assets/siyah1.jpg", detail: "Black embroidered with lawn shirt and dupatta", brand: "Siyah" },
+    { id: 7, name: "Saya Summer", price: 2700, image: "assets/saya2.jpg.jpeg", detail: "Summer cool cotton prints with lace work", brand: "Saya" },
+    { id: 8, name: "Saya Summer", price: 2700, image: "assets/saya3.jpg.jpeg", detail: "Summer cool cotton prints with lace work", brand: "Saya" },
+    { id: 9, name: "Crimson Lawn", price: 4200, image: "assets/crim1.jpg.jpeg", detail: "Crimson signature lawn with digital prints", brand: "Crimson" },
+    { id: 10, name: "Siyah Embroidered", price: 3700, image: "assets/siyah2.jpg", detail: "Black embroidered with lawn shirt and dupatta", brand: "Siyah" },
+    { id: 11, name: "Siyah Embroidered", price: 3700, image: "assets/siyah3.jpg", detail: "Black embroidered with lawn shirt and dupatta", brand: "Siyah" }
+  ];
+
+  const productList = document.getElementById("product-list");
+  const brandFilter = document.getElementById("brand-filter");
+  const cartItems = document.getElementById("cart-items");
+  const cartTotal = document.getElementById("cart-total");
+  const popupOverlay = document.getElementById("popupOverlay");
+  const popupImage = document.getElementById("popupImage");
+  const popupName = document.getElementById("popupName");
+  const popupDetail = document.getElementById("popupDetail");
+  const popupOriginal = document.getElementById("popupOriginal");
+  const popupDiscount = document.getElementById("popupDiscount");
+  const popupQuantity = document.getElementById("popupQuantity");
+
+  let selectedProduct = null;
+  const cart = [];
+
+  function renderBrands() {
+    const brands = [...new Set(products.map(p => p.brand))];
+    brandFilter.innerHTML = `<button onclick="renderProducts()">All Brands</button>`;
+    brands.forEach(b => {
+      brandFilter.innerHTML += `<button onclick="renderProducts('${b}')">${b}</button>`;
+    });
+  }
+
+  function renderProducts(filter = null) {
+    productList.innerHTML = '';
+    const list = filter ? products.filter(p => p.brand === filter) : products;
+    list.forEach(p => {
+      const discount = Math.round(p.price * 0.7);
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.onclick = () => showPopup(p);
+      card.innerHTML = `
+        <img src="${p.image}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <div class="original-price">Rs ${p.price}</div>
+        <div class="price">Rs ${discount} <span class="offer-badge">30% OFF</span></div>
+      `;
+      productList.appendChild(card);
+    });
+  }
+
+  function showPopup(p) {
+    selectedProduct = p;
+    popupImage.src = p.image;
+    popupName.textContent = p.name;
+    popupDetail.textContent = p.detail;
+    popupOriginal.textContent = `Rs ${p.price}`;
+    popupDiscount.textContent = `Rs ${Math.round(p.price * 0.7)}`;
+    popupQuantity.value = 1;
+    popupOverlay.style.display = "flex";
+  }
+
+  function closePopup(e) {
+    if (e.target === popupOverlay || e.target.classList.contains('close-popup')) {
+      popupOverlay.style.display = "none";
+    }
+  }
+
+  function addToCartFromPopup() {
+    const qty = parseInt(popupQuantity.value);
+    const discount = Math.round(selectedProduct.price * 0.7);
+    for (let i = 0; i < qty; i++) {
+      cart.push({
+        name: selectedProduct.name,
+        price: discount,
+        image: selectedProduct.image  // ✅ This line fixed your image issue in order.html
+      });
+    }
+    updateCart();
+    popupOverlay.style.display = "none";
+  }
+
+  function updateCart() {
+    cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach((item, i) => {
+      total += item.price;
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML = `${item.name} - Rs ${item.price} <button onclick="removeItem(${i})">❌</button>`;
+      cartItems.appendChild(div);
+    });
+    cartTotal.textContent = total;
+  }
+
+  function removeItem(i) {
+    cart.splice(i, 1);
+    updateCart();
+  }
+
+  function proceedToOrder() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    window.location.href = "order.html";
+  }
+
+  renderBrands();
+  renderProducts();
+</script>
+
+</body>
+</html>
